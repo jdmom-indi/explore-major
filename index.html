@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Future: 물리-바이오 전략</title>
+    <!-- 폰트: 프리텐다드 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f43f5e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        /* 헤더 영역 */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* 컨테이너 */
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 네비게이션 탭 */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 섹션 제어 */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 카드 스타일 */
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.25rem;
+            color: #0f172a;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        /* 주제 박스 스타일 */
+        .topic-item {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+
+        .topic-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .topic-meta {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 5px;
+        }
+
+        .topic-meta strong {
+            color: var(--secondary);
+        }
+
+        /* 과목 태그 */
+        .subject-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 4px;
+            margin-top: 5px;
+        }
+
+        /* 하단 푸터 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        .floating-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 1.2rem;
+            text-decoration: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <p>고2 맞춤형 입시 대시보드</p>
+        <h1>물리·바이오 융합 전략 💡</h1>
+    </header>
+
+    <div class="container">
+        <!-- 탭 메뉴 -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('strategy')">핵심전략</button>
+            <button class="tab-btn" onclick="showTab('majors')">추천전공</button>
+            <button class="tab-btn" onclick="showTab('themes')">심화탐구</button>
+        </div>
+
+        <!-- 섹션 1: 전략 -->
+        <div id="strategy" class="content-section active">
+            <div class="card" style="border-left: 5px solid #10b981;">
+                <h3>🎯 위기를 기회로!</h3>
+                <p>2학년 1학기 <strong>'역학과 에너지'</strong> 이수는 공대와 메디컬을 동시에 잡는 신의 한 수가 될 수 있습니다.</p>
+                <div style="background: #f0fdf4; padding: 12px; border-radius: 10px; font-size: 0.9rem;">
+                    ✅ <strong>평가 포인트:</strong> 학교 교육과정 편제 내에서 최선을 다해 물리 역량을 쌓은 점은 '자기주도성'에서 높은 점수를 받습니다.
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🗓️ 2학기 로드맵</h3>
+                <p>생명과학I + 물리학I + 화학반응의 세계(진로)</p>
+                <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-main);">
+                    <li><strong>물리:</strong> 생체 역학 및 의료기기 연결</li>
+                    <li><strong>화학:</strong> 약물 반응 및 신소재 연결</li>
+                    <li><strong>생명:</strong> 분자 생물학 및 질병 기전</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 섹션 2: 전공 -->
+        <div id="majors" class="content-section">
+            <div class="card">
+                <span class="card-tag">Engineering</span>
+                <h3>바이오의공학부</h3>
+                <p>물리적 설계(MRI, 로봇수술)와 생명현상을 결합하는 학문입니다.</p>
+                <div>
+                    <span class="subject-badge">물리학Ⅰ</span>
+                    <span class="subject-badge">미적분</span>
+                    <span class="subject-badge">기하</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-tag">Medical</span>
+                <h3>약학과 (신약개발)</h3>
+                <p>물리약학(약물 확산 모델링)은 약대 교육의 핵심 중 하나입니다.</p>
+                <div>
+                    <span class="subject-badge">화학반응의 세계</span>
+                    <span class="subject-badge">생명과학Ⅰ</span>
+                    <span class="subject-badge">수학I/II</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 섹션 3: 탐구주제 -->
+        <div id="themes" class="content-section">
+            <div class="card">
+                <div class="topic-item">
+                    <span class="topic-title">1. 약물 전달 시스템(DDS)과 물리적 모델링</span>
+                    <div class="topic-meta">연계: <strong>화학 + 물리 + 생명</strong></div>
+                    <p style="font-size: 0.85rem; color: #475569;">고분자 하이드로겔의 화학적 가교 원리를 이해하고, 유체역학을 적용해 약물 방출 속도를 분석합니다.</p>
+                </div>
+
+                <div class="topic-item">
+                    <span class="topic-title">2. 인체 역학 구조와 인공 관절 공학</span>
+                    <div class="topic-meta">연계: <strong>물리 + 생명</strong></div>
+                    <p style="font-size: 0.85rem; color: #475569;">관절에 가해지는 응력(Stress)을 물리적으로 계산하고 생체 적합 신소재의 특성을 탐구합니다.</p>
+                </div>
+
+                <div class="topic-item">
+                    <span class="topic-title">3. 열역학 에너지를 이용한 표적 의약품</span>
+                    <div class="topic-meta">연계: <strong>화학 + 물리</strong></div>
+                    <p style="font-size: 0.85rem; color: #475569;">분자 결합 시 발생하는 자유에너지 변화를 분석하여 신약 개발 메커니즘을 고찰합니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>✨ 아이의 꿈을 응원합니다 ✨</p>
+        <p style="opacity: 0.5;">© 2024 대입 전략 분석 리포트</p>
+    </footer>
+
+    <a href="#" class="floating-top">↑</a>
+
+    <script>
+        function showTab(tabId) {
+            // 모든 섹션 숨기기
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // 선택된 섹션 보이기
+            document.getElementById(tabId).classList.add('active');
+
+            // 모든 버튼 비활성화
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // 현재 클릭한 버튼 활성화
+            event.currentTarget.classList.add('active');
+            
+            // 탭 클릭 시 상단으로 스크롤 (부드럽게)
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
